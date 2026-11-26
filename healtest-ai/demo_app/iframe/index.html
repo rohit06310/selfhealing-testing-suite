@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HealTest Demo - Iframe Login</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f0fdf4; display: flex; flex-direction: column; align-items: center; padding: 2rem; margin: 0; }
+    h1 { color: #166534; }
+    iframe { border: 2px solid #cbd5e1; border-radius: 8px; width: 400px; height: 350px; }
+    .result { margin-top: 1rem; color: #166534; font-weight: 700; display: none; }
+  </style>
+</head>
+<body>
+  <h1>Iframe Login Demo</h1>
+  <p>The login form below lives inside an iframe.</p>
+  <iframe id="login-frame" srcdoc='
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <style>
+        body { font-family: system-ui, sans-serif; padding: 1.5rem; margin: 0; }
+        .form-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.3rem; font-weight: 600; }
+        .field { width: 100%; padding: 0.5rem; border: 1px solid #94a3b8; border-radius: 6px; box-sizing: border-box; }
+        .submit-btn { width: 100%; padding: 0.6rem; border: none; border-radius: 6px; background: #2563eb; color: #fff; font-weight: 600; cursor: pointer; }
+        .msg { color: #166534; font-weight: 700; display: none; margin-top: 1rem; }
+      </style>
+    </head>
+    <body>
+      <h2>Login</h2>
+      <form id="iframe-login-form">
+        <div class="form-group">
+          <label for="iframe-user">Username</label>
+          <input id="iframe-user" name="username" type="text" class="field" placeholder="Username" aria-label="Username" required />
+        </div>
+        <div class="form-group">
+          <label for="iframe-pass">Password</label>
+          <input id="iframe-pass" name="password" type="password" class="field" placeholder="Password" aria-label="Password" required />
+        </div>
+        <button id="iframe-submit" name="login" type="submit" class="submit-btn">Login</button>
+      </form>
+      <p id="iframe-welcome" class="msg"></p>
+      <script>
+        document.getElementById("iframe-login-form").addEventListener("submit", function(e) {
+          e.preventDefault();
+          var user = document.getElementById("iframe-user").value.trim() || "admin";
+          var el = document.getElementById("iframe-welcome");
+          el.textContent = "Welcome, " + user + "!";
+          el.style.display = "block";
+        });
+      </script>
+    </body>
+    </html>
+  '></iframe>
+</body>
+</html>

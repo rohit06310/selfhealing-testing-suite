@@ -1,0 +1,281 @@
+{
+  "login_username": {
+    "tag": "input",
+    "id": "username-input",
+    "classes": [
+      "form-input"
+    ],
+    "text": "",
+    "role": "",
+    "name": "username",
+    "placeholder": "Enter username",
+    "aria_label": "Username",
+    "type": "text",
+    "parent_path": "html > body > main > section > form > div",
+    "bbox": {
+      "x": 470.0,
+      "y": 334.453125,
+      "width": 340.0,
+      "height": 34.59375,
+      "rel_x": 0.3671875,
+      "rel_y": 0.4645182291666667
+    },
+    "frame_url": ""
+  },
+  "login_password": {
+    "tag": "input",
+    "id": "password-input",
+    "classes": [
+      "form-input"
+    ],
+    "text": "",
+    "role": "",
+    "name": "password",
+    "placeholder": "Enter password",
+    "aria_label": "Password",
+    "type": "password",
+    "parent_path": "html > body > main > section > form > div",
+    "bbox": {
+      "x": 470.0,
+      "y": 409.640625,
+      "width": 340.0,
+      "height": 34.59375,
+      "rel_x": 0.3671875,
+      "rel_y": 0.5689453125
+    },
+    "frame_url": ""
+  },
+  "login_submit": {
+    "tag": "button",
+    "id": "login-btn",
+    "classes": [
+      "btn",
+      "btn-primary"
+    ],
+    "text": "Login",
+    "role": "button",
+    "name": "login",
+    "placeholder": "",
+    "aria_label": "",
+    "type": "submit",
+    "parent_path": "html > body > main > section > form",
+    "bbox": {
+      "x": 470.0,
+      "y": 460.234375,
+      "width": 340.0,
+      "height": 35.78125,
+      "rel_x": 0.3671875,
+      "rel_y": 0.6392144097222222
+    },
+    "frame_url": ""
+  },
+  "welcome_message": {
+    "tag": "h2",
+    "id": "welcome-msg",
+    "classes": [
+      "welcome-text"
+    ],
+    "text": "Welcome, alice!",
+    "role": "status",
+    "name": "",
+    "placeholder": "",
+    "aria_label": "",
+    "type": "",
+    "parent_path": "html > body > main > section",
+    "bbox": {
+      "x": 470.0,
+      "y": 327.5,
+      "width": 340.0,
+      "height": 27.0,
+      "rel_x": 0.3671875,
+      "rel_y": 0.4548611111111111
+    },
+    "frame_url": ""
+  },
+  "iframe_username": {
+    "tag": "input",
+    "id": "iframe-user",
+    "classes": [
+      "field"
+    ],
+    "text": "",
+    "role": "",
+    "name": "username",
+    "placeholder": "Username",
+    "aria_label": "Username",
+    "type": "text",
+    "parent_path": "html > body > form > div",
+    "bbox": {
+      "x": 24.0,
+      "y": 123.609375,
+      "width": 352.0,
+      "height": 33.0,
+      "rel_x": 0.06,
+      "rel_y": 0.35316964285714286
+    },
+    "frame_url": ""
+  },
+  "iframe_password": {
+    "tag": "input",
+    "id": "iframe-pass",
+    "classes": [
+      "field"
+    ],
+    "text": "",
+    "role": "",
+    "name": "password",
+    "placeholder": "Password",
+    "aria_label": "Password",
+    "type": "password",
+    "parent_path": "html > body > form > div",
+    "bbox": {
+      "x": 24.0,
+      "y": 199.40625,
+      "width": 352.0,
+      "height": 33.0,
+      "rel_x": 0.06,
+      "rel_y": 0.5697321428571429
+    },
+    "frame_url": ""
+  },
+  "iframe_submit": {
+    "tag": "button",
+    "id": "iframe-submit",
+    "classes": [
+      "submit-btn"
+    ],
+    "text": "Login",
+    "role": "",
+    "name": "login",
+    "placeholder": "",
+    "aria_label": "",
+    "type": "submit",
+    "parent_path": "html > body > form",
+    "bbox": {
+      "x": 24.0,
+      "y": 248.40625,
+      "width": 352.0,
+      "height": 34.1875,
+      "rel_x": 0.06,
+      "rel_y": 0.7097321428571428
+    },
+    "frame_url": ""
+  },
+  "generic_username": {
+    "tag": "input",
+    "id": "username-input",
+    "classes": [
+      "form-input"
+    ],
+    "text": "",
+    "role": "",
+    "name": "username",
+    "placeholder": "Enter username",
+    "aria_label": "Username",
+    "type": "text",
+    "parent_path": "html > body > main > section > form > div",
+    "bbox": {
+      "x": 470.0,
+      "y": 334.453125,
+      "width": 340.0,
+      "height": 34.59375,
+      "rel_x": 0.3671875,
+      "rel_y": 0.4645182291666667
+    },
+    "frame_url": ""
+  },
+  "generic_password": {
+    "tag": "input",
+    "id": "password-input",
+    "classes": [
+      "form-input"
+    ],
+    "text": "",
+    "role": "",
+    "name": "password",
+    "placeholder": "Enter password",
+    "aria_label": "Password",
+    "type": "password",
+    "parent_path": "html > body > main > section > form > div",
+    "bbox": {
+      "x": 470.0,
+      "y": 409.640625,
+      "width": 340.0,
+      "height": 34.59375,
+      "rel_x": 0.3671875,
+      "rel_y": 0.5689453125
+    },
+    "frame_url": ""
+  },
+  "generic_submit": {
+    "tag": "button",
+    "id": "login-btn",
+    "classes": [
+      "btn",
+      "btn-primary"
+    ],
+    "text": "Login",
+    "role": "button",
+    "name": "login",
+    "placeholder": "",
+    "aria_label": "",
+    "type": "submit",
+    "parent_path": "html > body > main > section > form",
+    "bbox": {
+      "x": 470.0,
+      "y": 460.234375,
+      "width": 340.0,
+      "height": 35.78125,
+      "rel_x": 0.3671875,
+      "rel_y": 0.6392144097222222
+    },
+    "frame_url": ""
+  },
+  "generic_welcome": {
+    "tag": "h2",
+    "id": "welcome-msg",
+    "classes": [
+      "welcome-text"
+    ],
+    "text": "Welcome, alice!",
+    "role": "status",
+    "name": "",
+    "placeholder": "",
+    "aria_label": "",
+    "type": "",
+    "parent_path": "html > body > main > section",
+    "bbox": {
+      "x": 470.0,
+      "y": 327.5,
+      "width": 340.0,
+      "height": 27.0,
+      "rel_x": 0.3671875,
+      "rel_y": 0.4548611111111111
+    },
+    "frame_url": ""
+  },
+  "custom_aria_button": {
+    "tag": "button",
+    "id": "login-btn",
+    "classes": [
+      "btn",
+      "btn-primary"
+    ],
+    "text": "Login",
+    "role": "button",
+    "name": "login",
+    "placeholder": "",
+    "aria_label": "",
+    "type": "submit",
+    "parent_path": "html > body > main > section > form",
+    "bbox": {
+      "x": 470.0,
+      "y": 460.234375,
+      "width": 340.0,
+      "height": 35.78125,
+      "rel_x": 0.3671875,
+      "rel_y": 0.6392144097222222
+    },
+    "frame_url": ""
+  }
+}

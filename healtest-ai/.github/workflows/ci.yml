@@ -1,0 +1,52 @@
+name: HealTest AI CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: healtest-ai
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install -e ".[dev,llm]"
+          python -m playwright install --with-deps chromium
+      - name: Run HealTest AI suite (LLM fallback disabled)
+        env:
+          ENABLE_LLM_FALLBACK: "false"
+          HEALTEST_ENABLE_LLM: "false"
+          HEALTEST_RESET_HISTORY: "true"
+        run: |
+          python -m pytest --junitxml=reports/junit.xml -v
+      - name: Append Heal Summary to GitHub Job Summary
+        if: always()
+        run: |
+          if [ -f reports/heal_summary.md ]; then
+            cat reports/heal_summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload HealTest reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: healtest-reports
+          path: |
+            healtest-ai/reports/heal_report.html
+            healtest-ai/reports/heal_summary.md
+            healtest-ai/reports/junit.xml
+            healtest-ai/data/heal_history.json
+          if-no-files-found: warn

@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HealTest Demo App - v3 (Hard Cases)</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 2rem; min-height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; max-width: 1000px; margin: 0 auto; width: 100%; }
+    .panel { background: #fff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 1.5rem; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    h1 { text-align: center; margin-top: 0; }
+    h2 { font-size: 1.1rem; margin-top: 0; color: #1e293b; }
+    .cta-checkout { background: #7c3aed; color: #fff; border: none; padding: 0.7rem 1.2rem; border-radius: 6px; font-weight: 600; cursor: pointer; }
+    .secondary-btn { background: #e2e8f0; color: #0f172a; border: 1px solid #cbd5e1; padding: 0.6rem 1rem; border-radius: 6px; font-weight: 600; cursor: pointer; margin-right: 0.5rem; }
+    .status-msg { margin-top: 0.75rem; font-weight: 600; color: #166534; }
+    iframe { width: 100%; height: 270px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    footer { max-width: 1000px; margin: 2rem auto 0 auto; width: 100%; display: flex; justify-content: flex-end; padding-top: 1rem; border-top: 1px solid #e2e8f0; }
+    .footer-link { color: #2563eb; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Demo App v3 &mdash; Hard Healing Scenarios</h1>
+    <div class="grid">
+      <!-- Scenario 1: Semantic copy change ("Buy Now" -> "Checkout") in uncertain band -->
+      <section class="panel" id="cart-panel">
+        <h2>1. Semantic Button Evolution (LLM Fallback)</h2>
+        <p>Original button was <code>#buy-now-btn</code> ("Buy Now").</p>
+        <div class="cta-container">
+          <button
+            id="checkout-cta"
+            type="button"
+            role="button"
+            class="cta-checkout order-action"
+            onclick="document.getElementById('cart-status').textContent='Proceeding to checkout!'"
+          >Checkout</button>
+        </div>
+        <p id="cart-status" class="status-msg"></p>
+      </section>
+
+      <!-- Scenario 4: Two similar buttons (ambiguous -> must NOT wrong-heal) -->
+      <section class="panel" id="editor-panel">
+        <h2>2. Ambiguous Buttons (Margin / LLM Guard)</h2>
+        <p>Original button was <code>#save-btn</code> ("Save"). Now split into two similar buttons:</p>
+        <div class="editor-actions">
+          <button
+            id="save-draft-btn"
+            name="action"
+            type="button"
+            role="button"
+            class="secondary-btn"
+            onclick="document.getElementById('editor-status').textContent='Saved draft'"
+          >Save Draft</button>
+          <button
+            id="save-final-btn"
+            name="action"
+            type="button"
+            role="button"
+            class="secondary-btn"
+            onclick="document.getElementById('editor-status').textContent='Saved final'"
+          >Save Final</button>
+        </div>
+        <p id="editor-status" class="status-msg"></p>
+      </section>
+
+      <!-- Scenario 3: Iframe form with refactored locators -->
+      <section class="panel" id="iframe-panel">
+        <h2>3. Embedded Iframe Form</h2>
+        <iframe id="v3-auth-frame" srcdoc='
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <style>
+              body { font-family: system-ui, sans-serif; padding: 0.75rem; margin: 0; }
+              .row { margin-bottom: 0.65rem; }
+              input { width: 100%; padding: 0.45rem; border: 1px solid #94a3b8; border-radius: 5px; box-sizing: border-box; }
+              button { width: 100%; padding: 0.5rem; background: #0f766e; color: #fff; border: none; border-radius: 5px; font-weight: 600; cursor: pointer; }
+              .ok { color: #166534; font-weight: 600; margin-top: 0.5rem; }
+            </style>
+          </head>
+          <body>
+            <form id="v3-inner-form">
+              <div class="row">
+                <input id="v3-user-input" name="username" type="text" class="text-input" placeholder="Username" aria-label="Username" required />
+              </div>
+              <div class="row">
+                <input id="v3-pass-input" name="password" type="password" class="text-input" placeholder="Password" aria-label="Password" required />
+              </div>
+              <button id="v3-auth-submit" name="login" type="submit" aria-label="Login" class="action-btn">Sign In</button>
+            </form>
+            <p id="v3-frame-welcome" class="ok"></p>
+            <script>
+              document.getElementById("v3-inner-form").addEventListener("submit", function(e) {
+                e.preventDefault();
+                var u = document.getElementById("v3-user-input").value.trim() || "guest";
+                document.getElementById("v3-frame-welcome").textContent = "Iframe Welcome, " + u + "!";
+              });
+            </script>
+          </body>
+          </html>
+        '></iframe>
+      </section>
+    </div>
+  </main>
+
+  <!-- Scenario 2: Moved element (moved from top header to bottom-right footer) -->
+  <footer>
+    <div class="footer-links">
+      <a
+        id="footer-support-link"
+        class="footer-link help-link"
+        role="link"
+        aria-label="Customer Support"
+        href="#support"
+        onclick="event.preventDefault(); document.getElementById('support-status').textContent='Support opened';"
+      >Customer Support</a>
+      <span id="support-status" class="status-msg"></span>
+    </div>
+  </footer>
+</body>
+</html>

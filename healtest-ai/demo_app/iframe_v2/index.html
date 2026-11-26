@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HealTest Demo - Iframe Login v2</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #fef3c7; display: flex; flex-direction: column; align-items: center; padding: 2rem; margin: 0; }
+    h1 { color: #92400e; }
+    iframe { border: 2px solid #d97706; border-radius: 8px; width: 420px; height: 370px; }
+  </style>
+</head>
+<body>
+  <h1>Iframe Login Demo v2</h1>
+  <p>Refactored iframe with changed IDs and classes.</p>
+  <iframe id="auth-frame" srcdoc='
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <style>
+        body { font-family: system-ui, sans-serif; padding: 1.5rem; margin: 0; }
+        .input-group { margin-bottom: 1rem; }
+        label { display: block; margin-bottom: 0.3rem; font-weight: 600; }
+        .text-input { width: 100%; padding: 0.5rem; border: 1px solid #94a3b8; border-radius: 6px; box-sizing: border-box; }
+        .action-btn { width: 100%; padding: 0.6rem; border: none; border-radius: 6px; background: #d97706; color: #fff; font-weight: 600; cursor: pointer; }
+        .greeting { color: #92400e; font-weight: 700; display: none; margin-top: 1rem; }
+      </style>
+    </head>
+    <body>
+      <h2>Sign In</h2>
+      <form id="auth-form">
+        <div class="input-group">
+          <label for="user-input">Username</label>
+          <input id="user-input" name="username" type="text" class="text-input" placeholder="Username" aria-label="Username" required />
+        </div>
+        <div class="input-group">
+          <label for="pass-input">Password</label>
+          <input id="pass-input" name="password" type="password" class="text-input" placeholder="Password" aria-label="Password" required />
+        </div>
+        <button id="auth-submit" name="login" type="submit" class="action-btn">Sign In</button>
+      </form>
+      <p id="auth-welcome" class="greeting"></p>
+      <script>
+        document.getElementById("auth-form").addEventListener("submit", function(e) {
+          e.preventDefault();
+          var user = document.getElementById("user-input").value.trim() || "admin";
+          var el = document.getElementById("auth-welcome");
+          el.textContent = "Welcome, " + user + "!";
+          el.style.display = "block";
+        });
+      </script>
+    </body>
+    </html>
+  '></iframe>
+</body>
+</html>

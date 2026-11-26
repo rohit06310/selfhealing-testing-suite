@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>HealTest Demo App - v2</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #e2e8f0; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+    .outer-shell { padding: 0.5rem; }
+    .auth-panel { background: #fff; padding: 2rem; border-radius: 12px; box-shadow: 0 6px 16px rgba(0,0,0,0.1); width: 360px; }
+    .field-wrapper { margin-bottom: 1rem; }
+    .field-inner { display: flex; flex-direction: column; }
+    label { margin-bottom: 0.35rem; font-weight: 600; font-size: 0.9rem; }
+    .text-control { width: 100%; padding: 0.6rem; border: 1px solid #94a3b8; border-radius: 6px; box-sizing: border-box; }
+    .action-btn { width: 100%; padding: 0.7rem; border: none; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .primary-action { background: #0f766e; color: #fff; }
+    .is-hidden { display: none; }
+    .greeting-banner { color: #0f766e; font-size: 1.25rem; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="outer-shell">
+    <main class="auth-panel">
+      <div class="view-container">
+        <section id="auth-view">
+          <h1>Demo App v2</h1>
+          <form id="auth-form">
+            <div class="field-wrapper">
+              <div class="field-inner">
+                <label for="user-field">Username</label>
+                <input
+                  id="user-field"
+                  name="username"
+                  type="text"
+                  class="text-control"
+                  placeholder="Enter username"
+                  aria-label="Username"
+                  required
+                />
+              </div>
+            </div>
+            <div class="field-wrapper">
+              <div class="field-inner">
+                <label for="pass-field">Password</label>
+                <input
+                  id="pass-field"
+                  name="password"
+                  type="password"
+                  class="text-control"
+                  placeholder="Enter password"
+                  aria-label="Password"
+                  required
+                />
+              </div>
+            </div>
+            <div class="actions-wrapper">
+              <button
+                id="signin-btn"
+                name="login"
+                type="submit"
+                role="button"
+                class="action-btn primary-action"
+              >Sign In</button>
+            </div>
+          </form>
+        </section>
+
+        <section id="home-view" class="is-hidden">
+          <div class="banner-box">
+            <h2 id="welcome-banner" class="greeting-banner" role="status">Welcome, admin!</h2>
+            <p id="home-subtitle">You are now signed in to the dashboard.</p>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("auth-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const user = document.getElementById("user-field").value.trim() || "admin";
+      document.getElementById("welcome-banner").textContent = "Welcome, " + user + "!";
+      document.getElementById("auth-view").classList.add("is-hidden");
+      document.getElementById("home-view").classList.remove("is-hidden");
+    });
+  </script>
+</body>
+</html>
